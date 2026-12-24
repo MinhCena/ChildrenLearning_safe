@@ -1,0 +1,24 @@
+👧👧 MÌNH ĐÃ "RÀO" MÁY TÍNH CHO HAI CON HỌC BÀI AN TOÀN NHƯ THẾ NÀO (ai cũng làm được, miễn phí)
+
+Hai bé nhà mình (lớp 1 và mầm non lớn) cần máy tính để làm bài cô giao trên LMS. Mình lo nhất là: chỉ cần lỡ tay gõ nhầm, bấm nhầm quảng cáo hay đề xuất YouTube là con có thể thấy nội dung xấu.
+
+Thay vì chặn từng trang xấu (chặn không bao giờ hết), mình làm ngược lại: ✅ CHẶN HẾT – CHỈ MỞ VÀI TRANG CHA MẸ DUYỆT.
+
+🔒 Mình làm gì:
+1️⃣ Tài khoản của con KHÔNG có quyền quản trị – con không tự gỡ được.
+2️⃣ Trình duyệt (Brave/Chrome) cài "danh sách trắng": chỉ vào được trang bài tập của trường + vài thứ mình chọn. Tắt luôn chế độ ẩn danh, công cụ nhà phát triển.
+3️⃣ Một máy chủ nhỏ trong nhà (TV box cũ cũng được) giữ danh sách. Sửa 1 chỗ → 1 phút sau máy của cả hai con tự cập nhật. Cần thêm trang học mới? 1 phút là xong.
+4️⃣ Mở máy lên là thấy trang chủ riêng, nút to, màu hồng: "Bài tập trên lớp", "Góc học"...
+5️⃣ YouTube: KHÔNG mở cả YouTube. Chỉ nhúng những video/kênh mình đã xem kỹ vào trang của nhà. (Cẩn thận: có kênh tiêu đề "sạch" nhưng nội dung chèn cảnh bạo lực/brainrot!)
+6️⃣ Có thêm lớp lọc DNS (AdGuard Home) làm lớp bảo vệ thứ hai, và khóa màn hình từ xa khi hết giờ học.
+
+🎓 Mình còn làm "Góc học" tự chấm: Toán, Tiếng Việt theo sách, Tiếng Anh, Khoa học, có đọc to, bài nào xong tự xuống dưới để ôn lại.
+
+⚠️ Nói thật: đây là rào chắn cho trẻ nhỏ, không phải tường thành. Lớn hơn các con có thể tìm cách vượt (USB, máy bạn bè…). Công nghệ chỉ hỗ trợ – quan trọng nhất vẫn là ngồi cạnh con, đặt giờ, và dặn con: "gặp gì lạ/sợ thì gọi bố mẹ, con không bị mắng".
+
+📘 Mình đã viết hướng dẫn từng bước + file mẫu (đã xóa thông tin riêng của nhà mình): [dán link repo/file ở đây]
+Làm được trong khoảng 1 buổi tối, chỉ cần biết gõ vài dòng lệnh. Có thể nhờ Claude/ChatGPT làm giúp, nhớ nguyên tắc: ❌ KHÔNG đưa mật khẩu cho AI, bạn tự gõ khi máy hỏi sudo.
+
+Ai làm theo bị vướng cứ hỏi bên dưới, mình trả lời. Bạn nào có cách hay hơn cho phụ huynh khác tham khảo thì chia sẻ nhé! 🙏
+
+#TreEm #AnToanMang #PhuHuynh #HocOnline #Linux

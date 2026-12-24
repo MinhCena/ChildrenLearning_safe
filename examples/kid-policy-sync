@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# kid-policy-sync — chạy trên PC của bé (quyền root, mỗi phút bởi systemd timer).
+# Lấy danh sách trang được phép từ máy chủ trong nhà, ghi thành chính sách trình duyệt.
+# Không lấy được danh sách (máy chủ tắt, mất mạng) thì GIỮ NGUYÊN chính sách cũ.
+set -euo pipefail
+
+SERVER="${KID_SERVER:-http://192.168.1.10:8090}"                  # ĐỔI: địa chỉ máy chủ của bạn
+POLICY_DIR="${POLICY_DIR:-/etc/brave/policies/managed}"          # Chrome: /etc/opt/chrome/policies/managed
+POLICY_FILE="$POLICY_DIR/kid-allowlist.json"
+WORK="$(mktemp -d /run/kid-sync.XXXXXX)"                          # file tạm KHÔNG đặt trong thư mục managed
+trap 'rm -rf "$WORK"' EXIT
+
+if ! curl -fsS --max-time 8 "$SERVER/allowlist.json" -o "$WORK/in.json"; then
+  echo "kid-policy-sync: không lấy được danh sách, giữ nguyên chính sách cũ" >&2
+  exit 0
+fi
+
+python3 - "$WORK/in.json" "$WORK/out.json" <<'PY'
+import json, re, sys
+src, dst = sys.argv[1], sys.argv[2]
+d = json.load(open(src, encoding="utf-8"))
+ok = re.compile(r"^[a-z0-9][a-z0-9.\-]*(:[0-9]{1,5})?(/[a-z0-9._~\-/]*)?$")   # không cho *, @, ?, khoảng trắng
+urls = [u.strip().lower() for u in d.get("urls", []) if isinstance(u, str)]
+urls = [u for u in urls if ok.match(u)]
+if not urls:
+    sys.exit("danh sách rỗng hoặc sai định dạng, không ghi đè")
+policy = {
+    "URLBlocklist": ["*"],                  # chặn tất cả...
+    "URLAllowlist": sorted(set(urls)),      # ...trừ các trang này
+    "IncognitoModeAvailability": 1,         # tắt chế độ ẩn danh
+    "DeveloperToolsAvailability": 2,        # tắt DevTools
+    "BrowserGuestModeEnabled": False,       # tắt chế độ khách
+}
+home = d.get("home", "")
+m = re.match(r"^https?://([a-z0-9.\-]+(:[0-9]{1,5})?)(/.*)?$", home or "")
+if m and any(m.group(1) == u.split("/")[0] for u in urls):   # trang chủ phải thuộc danh sách cho phép
+    policy.update({"HomepageLocation": home, "HomepageIsNewTabPage": False, "ShowHomeButton": True,
+                   "RestoreOnStartup": 4, "RestoreOnStartupURLs": [home]})
+json.dump(policy, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+PY
+
+mkdir -p "$POLICY_DIR"
+if ! cmp -s "$WORK/out.json" "$POLICY_FILE" 2>/dev/null; then
+  install -m 644 "$WORK/out.json" "$POLICY_FILE"
+  echo "kid-policy-sync: đã cập nhật $POLICY_FILE"
+fi

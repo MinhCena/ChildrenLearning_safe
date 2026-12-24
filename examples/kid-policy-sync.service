@@ -1,0 +1,8 @@
+[Unit]
+Description=Dong bo danh sach trang duoc phep cho trinh duyet cua be
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/kid-policy-sync

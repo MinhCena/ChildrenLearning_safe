@@ -1,0 +1,13 @@
+# Máy chủ trong nhà (mini PC, Raspberry Pi, TV box...). Chỉ phục vụ 2 file tĩnh: allowlist.json và trangchu.html
+# Chép 2 file vào /srv/kid rồi: sudo cp kid-server.service /etc/systemd/system/ && sudo systemctl enable --now kid-server
+[Unit]
+Description=Danh sach trang cho be (file tinh)
+After=network-online.target
+
+[Service]
+User=nobody
+ExecStart=/usr/bin/python3 -m http.server 8090 --directory /srv/kid --bind 0.0.0.0
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
